@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electron Build App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                </svg>
+                <h1>Electron Build App</h1>
+            </div>
+            <div class="version">v1.0.0</div>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-section">
+                <h2>Вітаємо в Electron-додатку! 🚀</h2>
+                <p class="subtitle">Професійний десктопний застосунок створений на базі вебтехнологій</p>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Сучасний дизайн</h3>
+                    <p>Красивий та інтуїтивний інтерфейс користувача</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Швидка робота</h3>
+                    <p>Оптимізована продуктивність на базі Chromium</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Безпека</h3>
+                    <p>Ізоляція контексту та безпечна робота з Node.js</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>Системна інформація</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Платформа:</span>
+                        <span class="info-value" id="platform">Завантаження...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Electron:</span>
+                        <span class="info-value" id="electron-version">Завантаження...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Node.js:</span>
+                        <span class="info-value" id="node-version">Завантаження...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Chrome:</span>
+                        <span class="info-value" id="chrome-version">Завантаження...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button class="btn btn-primary" id="actionBtn">
+                    <span class="btn-icon">🎉</span>
+                    Натисни мене!
+                </button>
+                <div class="message" id="message"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Створено за допомогою Electron • 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Отримуємо системну інформацію
+        if (window.electronAPI) {
+            document.getElementById('platform').textContent = window.electronAPI.platform;
+            document.getElementById('electron-version').textContent = window.electronAPI.version;
+            document.getElementById('node-version').textContent = window.electronAPI.node;
+            document.getElementById('chrome-version').textContent = window.electronAPI.chrome;
+        }
+
+        // Обробка кліку на кнопку
+        const actionBtn = document.getElementById('actionBtn');
+        const message = document.getElementById('message');
+        let clickCount = 0;
+
+        actionBtn.addEventListener('click', () => {
+            clickCount++;
+            const messages = [
+                '✅ Додаток працює чудово!',
+                '🎯 Electron-збірка успішна!',
+                '💚 Все функціонує ідеально!',
+                '🌟 Ви зробили це!',
+                '🚀 Готово до production!'
+            ];
+            
+            message.textContent = messages[clickCount % messages.length];
+            message.style.display = 'block';
+            
+            // Додаємо анімацію
+            message.classList.remove('fade-in');
+            void message.offsetWidth; // Trigger reflow
+            message.classList.add('fade-in');
+        });
+
+        // Анімація появи елементів
+        document.addEventListener('DOMContentLoaded', () => {
+            const features = document.querySelectorAll('.feature-card');
+            features.forEach((feature, index) => {
+                setTimeout(() => {
+                    feature.style.opacity = '1';
+                    feature.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
